@@ -35,7 +35,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: actions/setup-go@b7ad1dad31e06c5925ef5d2fc7ad053ef454303e # v7.0.0
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
           go-version: "1.26.x"
           check-latest: true
@@ -49,7 +49,7 @@ jobs:
           echo "previous=$prev" >> "$GITHUB_OUTPUT"
           if [ -d cmd/smcp-refserver ]; then echo "refserver=1" >> "$GITHUB_OUTPUT"; else echo "refserver=0" >> "$GITHUB_OUTPUT"; fi
       - name: Install syft (SBOM)
-        uses: anchore/sbom-action/download-syft@66cbf4bc1f1c0d2edc94016e65bc221b6bb0ad6c # v0.24.3
+        uses: anchore/sbom-action/download-syft@dfcb83b97731532d72be422cbc51ee64adb6fd56 # v0.24.4
       - name: Install minisign and the release signing key
         env:
           MINISIGN_SECRET_KEY: ${{ secrets.MINISIGN_SECRET_KEY }}
@@ -167,7 +167,7 @@ jobs:
           cat build/release-label.md >> "$GITHUB_STEP_SUMMARY"
       - name: Install cosign
         if: vars.SMCP_COSIGN != 'false'
-        uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
+        uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
       - name: Sign the checksum file (keyless) and upload the bundle
         if: vars.SMCP_COSIGN != 'false'
         env:
